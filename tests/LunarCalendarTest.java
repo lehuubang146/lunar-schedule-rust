@@ -159,6 +159,11 @@ public final class LunarCalendarTest {
         checkTrue("hoangDaoTextHasDan", formatted.contains("Dần (3-5h)"));
         checkTrue("hoangDaoTextHasHoi", formatted.contains("Hợi (21-23h)"));
 
+        String[] chips = LunarCalendar.getHoangDaoChipLabels(jdTuat);
+        checkEq("hoangDaoChipCount", 6, chips.length);
+        checkEq("hoangDaoChip0", "Dần 3-5h", chips[0]);
+        checkEq("hoangDaoChip5", "Hợi 21-23h", chips[5]);
+
         // For Ngọ day (01/01/2000, chi=6, Tý/Ngọ group): Tý(0), Sửu(1), Mão(3), Ngọ(6), Thân(8), Dậu(9)
         int jdNgo = LunarCalendar.jdFromDate(1, 1, 2000);
         int[] ngoIdx = LunarCalendar.getHoangDaoHourIndices(jdNgo);
@@ -218,6 +223,25 @@ public final class LunarCalendarTest {
         checkTrue(name + " is pure neutral gray (no blue tint)", r == g && g == b);
     }
 
+    private static double relativeLuminance(int argb) {
+        double r = channelLin(((argb >> 16) & 0xFF) / 255.0);
+        double g = channelLin(((argb >> 8) & 0xFF) / 255.0);
+        double b = channelLin((argb & 0xFF) / 255.0);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    private static double channelLin(double c) {
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+
+    private static double contrastRatio(int fg, int bg) {
+        double l1 = relativeLuminance(fg);
+        double l2 = relativeLuminance(bg);
+        double hi = Math.max(l1, l2);
+        double lo = Math.min(l1, l2);
+        return (hi + 0.05) / (lo + 0.05);
+    }
+
     private static void testThemePalettePureBlackAndWhite() {
         // Dark mode MUST use true black #000000 and ZERO blue tint anywhere!
         checkEq("darkBgIsTrueBlack", 0xFF000000, ThemePalette.DARK.background);
@@ -233,11 +257,20 @@ public final class LunarCalendarTest {
             checkPureGrayscale(tag + ".surface", p.surface);
             checkPureGrayscale(tag + ".surfaceElevated", p.surfaceElevated);
             checkPureGrayscale(tag + ".border", p.border);
+            checkPureGrayscale(tag + ".ripple", p.ripple);
             checkPureGrayscale(tag + ".textPrimary", p.textPrimary);
             checkPureGrayscale(tag + ".textSecondary", p.textSecondary);
             checkPureGrayscale(tag + ".textMuted", p.textMuted);
+            checkPureGrayscale(tag + ".textDisabled", p.textDisabled);
             checkPureGrayscale(tag + ".accentBg", p.accentBg);
             checkPureGrayscale(tag + ".accentText", p.accentText);
+
+            // WCAG 2.1 AA >= 4.5:1 on BOTH background and surface
+            checkTrue(tag + ".textPrimary>=4.5bg", contrastRatio(p.textPrimary, p.background) >= 4.5);
+            checkTrue(tag + ".textSecondary>=4.5bg", contrastRatio(p.textSecondary, p.background) >= 4.5);
+            checkTrue(tag + ".textMuted>=4.5bg", contrastRatio(p.textMuted, p.background) >= 4.5);
+            checkTrue(tag + ".textMuted>=4.5surface", contrastRatio(p.textMuted, p.surface) >= 4.5);
+            checkTrue(tag + ".accentContrast>=4.5", contrastRatio(p.accentText, p.accentBg) >= 4.5);
         }
     }
 

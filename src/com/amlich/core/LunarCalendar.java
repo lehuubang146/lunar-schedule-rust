@@ -358,6 +358,19 @@ public final class LunarCalendar {
         return sb.toString();
     }
 
+    /**
+     * Returns 6 compact auspicious-hour labels for chip rendering (e.g. "Tý  23-1h").
+     */
+    public static String[] getHoangDaoChipLabels(int jd) {
+        int[] indices = getHoangDaoHourIndices(jd);
+        String[] out = new String[indices.length];
+        for (int i = 0; i < indices.length; i++) {
+            int idx = indices[i];
+            out[i] = CHI[idx] + " " + HOUR_RANGES[idx];
+        }
+        return out;
+    }
+
     public static LunarDate getLunarDate(int dd, int mm, int yy) {
         int[] l = solarToLunar(dd, mm, yy);
         int jd = jdFromDate(dd, mm, yy);

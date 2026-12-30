@@ -5,111 +5,129 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg_dark"
     android:gravity="center_vertical"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:paddingLeft="16dp"
-    android:paddingTop="12dp"
+    android:paddingTop="14dp"
     android:paddingRight="16dp"
-    android:paddingBottom="12dp">
+    android:paddingBottom="14dp">
 
+    <!-- Left column: monumental tabular solar day + weekday -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:gravity="center_horizontal"
+        android:minWidth="62dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/widget_solar_day"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
             android:includeFontPadding="false"
+            android:letterSpacing="-0.03"
             android:text="30"
             android:textColor="#FFFFFFFF"
-            android:textSize="38sp"
+            android:textSize="42sp"
             android:textStyle="bold" />
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/widget_weekday"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:text="Thứ Tư"
+            android:textColor="#FFBDBDBD"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-            <TextView
-                android:id="@+id/widget_weekday"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Thứ Tư"
-                android:textColor="#FFFFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+    <!-- Crisp architectural vertical hairline -->
+    <View
+        android:id="@+id/widget_divider"
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="14dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginRight="14dp"
+        android:layout_marginBottom="4dp"
+        android:background="#FF2B2B2B" />
+
+    <!-- Right column: solar month, lunar date, Can Chi, optional badge & note -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/widget_solar_month"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:text="Tháng 12, 2026"
+                android:textColor="#FF8F8F8F"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/widget_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Tháng 12 / 2026"
-                android:textColor="#FFB8B8B8"
-                android:textSize="12sp" />
+                android:paddingLeft="6dp"
+                android:paddingTop="1dp"
+                android:paddingRight="6dp"
+                android:paddingBottom="1dp"
+                android:text="Rằm"
+                android:textColor="#FF000000"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView
-            android:id="@+id/widget_badge"
-            android:layout_width="wrap_content"
+            android:id="@+id/widget_lunar"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingLeft="7dp"
-            android:paddingTop="2dp"
-            android:paddingRight="7dp"
-            android:paddingBottom="2dp"
-            android:text="RẰM"
-            android:textColor="#FF000000"
-            android:textSize="10sp"
-            android:textStyle="bold"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFeatureSettings="tnum"
+            android:maxLines="1"
+            android:text="22 tháng 11 âm"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_canchi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Bính Ngọ, ngày Canh Tý"
+            android:textColor="#FFBDBDBD"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/widget_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#FFFFFFFF"
+            android:textSize="11sp"
             android:visibility="gone" />
     </LinearLayout>
-
-    <View
-        android:id="@+id/widget_divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="7dp"
-        android:background="#FF262626" />
-
-    <TextView
-        android:id="@+id/widget_lunar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text="Âm: 22/11 · Bính Ngọ"
-        android:textColor="#FFFFFFFF"
-        android:textSize="13sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/widget_canchi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text="Ngày Canh Tý · Đông chí"
-        android:textColor="#FFB8B8B8"
-        android:textSize="11sp" />
-
-    <TextView
-        android:id="@+id/widget_note"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text=""
-        android:textColor="#FFFFFFFF"
-        android:textSize="11sp"
-        android:visibility="gone" />
 </LinearLayout>

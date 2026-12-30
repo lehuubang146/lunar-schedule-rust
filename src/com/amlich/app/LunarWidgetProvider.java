@@ -17,8 +17,8 @@ import com.amlich.core.ThemePalette;
 import java.util.Calendar;
 
 /**
- * Home screen widget showing today's Solar/Lunar date, Can Chi, Mung 1/Ram badge,
- * and today's pending note summary in strict monochrome (true #000000 dark / #FFFFFF light).
+ * Swiss-Zen monochrome home screen widget synced with the app's true-black (#000000)
+ * or paper-white (#FFFFFF) theme and daily notes.
  */
 public final class LunarWidgetProvider extends AppWidgetProvider {
 
@@ -67,27 +67,26 @@ public final class LunarWidgetProvider extends AppWidgetProvider {
         rv.setTextColor(R.id.widget_solar_day, p.textPrimary);
 
         rv.setTextViewText(R.id.widget_weekday, ld.weekdayName());
-        rv.setTextColor(R.id.widget_weekday, p.textPrimary);
+        rv.setTextColor(R.id.widget_weekday, p.textSecondary);
 
-        rv.setTextViewText(R.id.widget_solar_month, "Tháng " + mm + " / " + yy);
-        rv.setTextColor(R.id.widget_solar_month, p.textSecondary);
+        rv.setTextViewText(R.id.widget_solar_month, "Tháng " + mm + ", " + yy);
+        rv.setTextColor(R.id.widget_solar_month, p.textMuted);
 
         rv.setInt(R.id.widget_divider, "setBackgroundColor", p.border);
 
-        String lunarText = "Âm: " + ld.lunarDay + "/" + ld.lunarMonth
-                + (ld.leapMonth ? " nhuận" : "")
-                + " · " + LunarCalendar.getYearCanChi(ld.lunarYear);
+        String lunarText = ld.lunarDay + " tháng " + ld.lunarMonth
+                + (ld.leapMonth ? " nhuận" : "") + " âm";
         rv.setTextViewText(R.id.widget_lunar, lunarText);
         rv.setTextColor(R.id.widget_lunar, p.textPrimary);
 
-        String canChiText = "Ngày " + LunarCalendar.getDayCanChi(ld.jd)
-                + " · " + LunarCalendar.getTietKhi(ld.jd);
+        String canChiText = LunarCalendar.getYearCanChi(ld.lunarYear)
+                + ", ngày " + LunarCalendar.getDayCanChi(ld.jd);
         rv.setTextViewText(R.id.widget_canchi, canChiText);
         rv.setTextColor(R.id.widget_canchi, p.textSecondary);
 
         if (ld.isMung1() || ld.isRam()) {
             rv.setViewVisibility(R.id.widget_badge, View.VISIBLE);
-            rv.setTextViewText(R.id.widget_badge, ld.isMung1() ? "MÙNG 1" : "RẰM");
+            rv.setTextViewText(R.id.widget_badge, ld.isMung1() ? "Mùng 1" : "Rằm");
             rv.setInt(R.id.widget_badge, "setBackgroundColor", p.accentBg);
             rv.setTextColor(R.id.widget_badge, p.accentText);
         } else {
@@ -99,8 +98,8 @@ public final class LunarWidgetProvider extends AppWidgetProvider {
         if (pendingCount > 0) {
             String first = db.getFirstPendingTitleForDate(todayKey);
             String label = pendingCount == 1
-                    ? "• " + first
-                    : "• " + first + " (+" + (pendingCount - 1) + ")";
+                    ? first
+                    : first + " (+" + (pendingCount - 1) + ")";
             rv.setViewVisibility(R.id.widget_note, View.VISIBLE);
             rv.setTextViewText(R.id.widget_note, label);
             rv.setTextColor(R.id.widget_note, p.textPrimary);

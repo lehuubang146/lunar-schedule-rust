@@ -4,18 +4,13 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Crisp white rounded border representing a minimalist calendar tile -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="4.5"
-        android:pathData="M34,29h40a9,9 0 0,1 9,9v32a9,9 0 0,1 -9,9h-40a9,9 0 0,1 -9,-9v-32a9,9 0 0,1 9,-9z" />
-    <!-- Crescent moon inside the calendar tile -->
+    <!-- Refined geometric brand mark (logo-design-skill): optically centered crescent
+         paired with a crisp orbital full-moon dot inside the adaptive safe zone (66dp) -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M57,39A15,15 0 1,0 68,61.5A11.8,11.8 0 1,1 57,39Z" />
-    <!-- Subtle white date dot -->
+        android:pathData="M56.5,29A25,25 0 1,0 77.5,67.5A19.8,19.8 0 1,1 56.5,29Z" />
+    <!-- Companion solar/full-moon counter-point -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M63,46m-2.5,0a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0" />
+        android:pathData="M67.5,41.5m-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0" />
 </vector>
