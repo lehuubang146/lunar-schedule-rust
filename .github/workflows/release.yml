@@ -77,10 +77,12 @@ jobs:
 
           KS="build/release.keystore"
           if [ -n "${KEYSTORE_BASE64:-}" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > "$KS"
-            KS_PASS="$KEYSTORE_PASSWORD"
-            ALIAS="$KEY_ALIAS"
-            KEY_PASS="$KEY_PASSWORD"
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KS"
+            KS_BYTES=$(wc -c < "$KS")
+            echo "Decoded keystore size: ${KS_BYTES} bytes"
+            KS_PASS=$(printf '%s' "${KEYSTORE_PASSWORD:-}" | tr -d '\r\n')
+            ALIAS=$(printf '%s' "${KEY_ALIAS:-}" | tr -d '\r\n')
+            KEY_PASS=$(printf '%s' "${KEY_PASSWORD:-}" | tr -d '\r\n')
           else
             echo "::warning::KEYSTORE_BASE64 secret not set; generating temporary keystore (in-place updates require a persistent keystore secret)."
             keytool -genkeypair -keystore "$KS" -storepass android -alias amlichdebug \
