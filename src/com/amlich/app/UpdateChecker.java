@@ -38,6 +38,7 @@ public final class UpdateChecker {
     private static final int CONNECT_TIMEOUT_MS = 6000;
     private static final int READ_TIMEOUT_MS = 10000;
     private static final int MAX_REDIRECTS = 5;
+    private static volatile boolean checkInFlight = false;
 
     public interface Callback {
         void onResult(UpdateLogic.ReleaseInfo availableUpdate, String errorMessage);
@@ -59,6 +60,10 @@ public final class UpdateChecker {
         if (!force && !Prefs.shouldAutoCheckUpdate(ctx)) {
             return;
         }
+        if (checkInFlight) {
+            return;
+        }
+        checkInFlight = true;
         final Context appCtx = ctx.getApplicationContext();
         final String currentVersion = getCurrentVersion(appCtx);
         final Handler main = new Handler(Looper.getMainLooper());
@@ -75,6 +80,8 @@ public final class UpdateChecker {
                 }
             } catch (Exception e) {
                 err = e.getMessage() != null ? e.getMessage() : "Lỗi kết nối";
+            } finally {
+                checkInFlight = false;
             }
             final UpdateLogic.ReleaseInfo finalFound = found;
             final String finalErr = err;

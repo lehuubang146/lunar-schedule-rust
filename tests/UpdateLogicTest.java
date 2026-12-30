@@ -13,6 +13,7 @@ public final class UpdateLogicTest {
         testExtractReleaseFields();
         testPickApkAssetUrl();
         testNoApkAssetReturnsNull();
+        testShouldAutoCheck();
 
         System.out.println("UPDATE LOGIC RESULTS: " + passed + " passed, " + failed + " failed");
         if (failed > 0) {
@@ -102,5 +103,15 @@ public final class UpdateLogicTest {
         checkEq("noAssets", null, UpdateLogic.parseLatestReleaseJson(sample));
         checkEq("nullJson", null, UpdateLogic.parseLatestReleaseJson(null));
         checkEq("emptyJson", null, UpdateLogic.parseLatestReleaseJson(""));
+    }
+
+    private static void testShouldAutoCheck() {
+        long interval = UpdateLogic.AUTO_CHECK_INTERVAL_MS;
+        // Must NOT lock out auto-checks for 24 hours; check interval should be <= 5 minutes
+        checkTrue("intervalResponsive", interval > 0 && interval <= 5L * 60L * 1000L);
+        checkTrue("neverChecked", UpdateLogic.shouldAutoCheck(0L, 1_000_000L));
+        checkTrue("recentCheckSkips", !UpdateLogic.shouldAutoCheck(1_000_000L, 1_000_000L + 10_000L));
+        checkTrue("elapsedTriggersCheck", UpdateLogic.shouldAutoCheck(1_000_000L, 1_000_000L + interval));
+        checkTrue("clockRollbackTriggersCheck", UpdateLogic.shouldAutoCheck(2_000_000L, 1_000_000L));
     }
 }

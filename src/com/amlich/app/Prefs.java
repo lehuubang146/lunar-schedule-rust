@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 
+import com.amlich.core.UpdateLogic;
+
 /**
  * Minimal SharedPreferences wrapper for theme preference.
  * Defaults to system dark/light mode until the user explicitly toggles it.
@@ -13,7 +15,6 @@ public final class Prefs {
     private static final String KEY_DARK_MODE = "dark_mode";
     private static final String KEY_LAST_UPDATE_CHECK = "last_update_check_ms";
     private static final String KEY_SKIPPED_TAG = "skipped_update_tag";
-    private static final long UPDATE_CHECK_INTERVAL_MS = 24L * 60L * 60L * 1000L;
 
     private Prefs() {
     }
@@ -38,7 +39,7 @@ public final class Prefs {
     public static boolean shouldAutoCheckUpdate(Context ctx) {
         long last = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
                 .getLong(KEY_LAST_UPDATE_CHECK, 0L);
-        return (System.currentTimeMillis() - last) >= UPDATE_CHECK_INTERVAL_MS;
+        return UpdateLogic.shouldAutoCheck(last, System.currentTimeMillis());
     }
 
     public static void markUpdateChecked(Context ctx) {

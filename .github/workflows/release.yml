@@ -34,6 +34,10 @@ jobs:
       - name: Run pure-Java unit tests
         run: |
           mkdir -p build/test-classes
+          if grep -qE '<View([[:space:]]|/|>)' res/layout/widget_lunar.xml; then
+            echo "::error::res/layout/widget_lunar.xml contains disallowed bare <View> tag (not @RemoteView)!"
+            exit 1
+          fi
           javac -encoding UTF-8 -d build/test-classes src/com/amlich/core/*.java tests/*.java
           java -Dfile.encoding=UTF-8 -cp build/test-classes LunarCalendarTest
           java -Dfile.encoding=UTF-8 -cp build/test-classes UpdateLogicTest

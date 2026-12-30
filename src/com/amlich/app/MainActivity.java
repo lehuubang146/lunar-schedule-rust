@@ -209,6 +209,7 @@ public final class MainActivity extends Activity {
             renderAll(false);
             LunarWidgetProvider.updateAll(this);
         }
+        checkForUpdates(false);
     }
 
     private void refreshToday() {

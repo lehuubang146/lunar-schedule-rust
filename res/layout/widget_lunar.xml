@@ -43,8 +43,8 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Crisp architectural vertical hairline -->
-    <View
+    <!-- Crisp architectural vertical hairline (ImageView IS @RemoteView; bare View is NOT allowed in RemoteViews!) -->
+    <ImageView
         android:id="@+id/widget_divider"
         android:layout_width="1dp"
         android:layout_height="match_parent"
@@ -52,7 +52,9 @@
         android:layout_marginTop="4dp"
         android:layout_marginRight="14dp"
         android:layout_marginBottom="4dp"
-        android:background="#FF2B2B2B" />
+        android:background="#FF2B2B2B"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
 
     <!-- Right column: solar month, lunar date, Can Chi, optional badge & note -->
     <LinearLayout

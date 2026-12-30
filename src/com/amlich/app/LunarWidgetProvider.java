@@ -23,6 +23,13 @@ import java.util.Calendar;
 public final class LunarWidgetProvider extends AppWidgetProvider {
 
     @Override
+    public void onEnabled(Context ctx) {
+        super.onEnabled(ctx);
+        updateAll(ctx);
+        ReminderScheduler.scheduleMidnightWidgetUpdate(ctx);
+    }
+
+    @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] appWidgetIds) {
         for (int i = 0; i < appWidgetIds.length; i++) {
             updateOne(ctx, mgr, appWidgetIds[i]);

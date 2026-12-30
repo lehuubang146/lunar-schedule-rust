@@ -10,6 +10,16 @@ public final class UpdateLogic {
     public static final String GITHUB_REPO = "lunar-schedule-rust";
     public static final String LATEST_RELEASE_API =
             "https://api.github.com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/releases/latest";
+    /** Check at most once every 2 minutes on open/resume (light on data, responsive on new releases). */
+    public static final long AUTO_CHECK_INTERVAL_MS = 2L * 60L * 1000L;
+
+    public static boolean shouldAutoCheck(long lastCheckMs, long nowMs) {
+        if (lastCheckMs <= 0L) {
+            return true;
+        }
+        long elapsed = nowMs - lastCheckMs;
+        return elapsed < 0L || elapsed >= AUTO_CHECK_INTERVAL_MS;
+    }
 
     private UpdateLogic() {
     }
