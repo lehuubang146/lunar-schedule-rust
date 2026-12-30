@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Âm Lịch</string>
+    <string name="widget_name">Âm Lịch Hôm Nay</string>
+    <string name="widget_desc">Xem nhanh ngày dương, ngày âm và ghi chú hôm nay</string>
+</resources>
